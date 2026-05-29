@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEURAL VISION AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+    radial-gradient(circle at top,
+    #3b0764 0%,
+    #180428 40%,
+    #050505 100%);
+
+    color:#ffffff;
+}
+
+
+
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(90deg,
+    transparent 49%,
+    rgba(168,85,247,.05) 50%,
+    transparent 51%);
+
+    background-size:50px 50px;
+    animation:gridMove 8s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes gridMove{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(50px);
+    }
+}
+
+
+
+.dashboard{
+    width:100%;
+    max-width:950px;
+
+    background:rgba(0,0,0,.85);
+
+    border:1px solid #7c3aed;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:
+    0 0 20px rgba(124,58,237,.4),
+    0 0 60px rgba(124,58,237,.2);
+}
+
+
+
+header{
+    text-align:center;
+    margin-bottom:30px;
+    padding-bottom:20px;
+    border-bottom:1px solid #7c3aed;
+}
+
+.robot{
+    font-size:90px;
+    margin-bottom:15px;
+    animation:float 3s ease-in-out infinite;
+    filter:drop-shadow(0 0 20px #a855f7);
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+h1{
+    font-size:2.3rem;
+    letter-spacing:4px;
+}
+
+h1 span{
+    color:#c084fc;
+    text-shadow:
+    0 0 10px #c084fc,
+    0 0 20px #c084fc,
+    0 0 40px #9333ea;
+}
+
+.subtitle{
+    margin-top:10px;
+    color:#d8b4fe;
+    font-size:.9rem;
+}
+
+/* Layout */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+@media(max-width:768px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+
+
+.upload-section{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.upload-area{
+    position:relative;
+
+    border:2px dashed #9333ea;
+
+    border-radius:15px;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    background:
+    rgba(124,58,237,.08);
+
+    transition:.3s;
+}
+
+.upload-area:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 0 20px rgba(168,85,247,.5);
+}
+
+.upload-area input{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+}
+
+.upload-area h3{
+    color:#ffffff;
+    margin-bottom:8px;
+}
+
+.upload-area p{
+    color:#c084fc;
+    font-size:.85rem;
+}
+
+#preview{
+    width:100%;
+    border-radius:12px;
+    display:none;
+
+    border:1px solid #9333ea;
+
+    box-shadow:
+    0 0 20px rgba(147,51,234,.3);
+}
+
+
+
+.btn{
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:bold;
+
+    background:
+    linear-gradient(
+    135deg,
+    #6d28d9,
+    #a855f7);
+
+    box-shadow:
+    0 0 20px rgba(168,85,247,.4);
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 0 30px rgba(192,132,252,.8);
+}
+
+
+
+.results-panel{
+    background:#060606;
+
+    border:1px solid #7c3aed;
+
+    border-radius:15px;
+
+    padding:25px;
+}
+
+.results-panel h3{
+    margin-bottom:20px;
+    color:#f3e8ff;
+}
+
+.tags-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.badge{
+    background:
+    rgba(124,58,237,.15);
+
+    border:1px solid #9333ea;
+
+    color:#f5f3ff;
+
+    padding:8px 15px;
+
+    border-radius:999px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    animation:fadeIn .3s ease;
+}
+
+.badge .conf{
+    background:#7c3aed;
+    padding:3px 10px;
+    border-radius:50px;
+}
+
+.loader{
+    display:none;
+    color:#c084fc;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{opacity:.4;}
+    50%{opacity:1;}
+    100%{opacity:.4;}
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+<header>
+
+<div class="robot">🤖</div>
+
+<h1>NEURAL <span>VISION AI</span></h1>
+
+<p class="subtitle">
+SISTEMA DE RECONHECIMENTO VISUAL INTELIGENTE
+</p>
+
+</header>
+
+<div class="grid">
+
+<div class="upload-section">
+
+<div class="upload-area">
+
+<input
+type="file"
+id="fotoInput"
+accept="image/*"
+onchange="mostrarPreview(this)">
+
+<h3>SELECIONAR IMAGEM</h3>
+
+<p>JPG • PNG • JPEG</p>
+
+</div>
+
+<img id="preview">
+
+<button
+class="btn"
+onclick="enviarParaAPI()">
+INICIAR ANÁLISE
+</button>
+
+</div>
+
+<div class="results-panel">
+
+<h3>RESULTADOS DA IA</h3>
+
+<div id="loader" class="loader">
+PROCESSANDO...
+</div>
+
+<div id="resultados" class="tags-container">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function mostrarPreview(input){
+
+const preview =
+document.getElementById("preview");
+
+const resultados =
+document.getElementById("resultados");
+
+if(input.files && input.files[0]){
+
+const reader =
+new FileReader();
+
+reader.onload = function(e){
+
+preview.src = e.target.result;
+preview.style.display = "block";
+
+};
+
+reader.readAsDataURL(input.files[0]);
+
+resultados.innerHTML = "";
+
+}
+
+}
+
+async function enviarParaAPI(){
+
+const input =
+document.getElementById("fotoInput");
+
+const resultados =
+document.getElementById("resultados");
+
+const loader =
+document.getElementById("loader");
+
+if(input.files.length === 0){
+
+alert("Selecione uma imagem.");
+
+return;
+
+}
+
+loader.style.display = "block";
+resultados.innerHTML = "";
+
+const formData =
+new FormData();
+
+formData.append(
+"arquivo",
+input.files[0]
+);
+
+try{
+
+const resposta =
+await fetch(
+"http://127.0.0.1:8000/analisar",
+{
+method:"POST",
+body:formData
+}
+);
+
+const json =
+await resposta.json();
+
+loader.style.display = "none";
+
+if(json.sucesso){
+
+json.dados.forEach(tag=>{
+
+resultados.innerHTML += `
+<div class="badge">
+${tag.nome}
+<span class="conf">
+${tag.confianca}%
+</span>
+</div>
+`;
+
+});
+
+}else{
+
+resultados.innerHTML =
+"<div style='color:#ff5555'>ERRO NA API</div>";
+
+}
+
+}catch{
+
+loader.style.display = "none";
+
+resultados.innerHTML =
+"<div style='color:#ff5555'>FALHA DE CONEXÃO</div>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
